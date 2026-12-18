@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LibraryApp.Migrations
 {
     [DbContext(typeof(LibraryDB))]
-    [Migration("20261216152400_UpdateBookAndSeedData")]
-    partial class UpdateBookAndSeedData
+    [Migration("20261217181800_CreateDB")]
+    partial class CreateDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -47,7 +47,7 @@ namespace LibraryApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Authors");
+                    b.ToTable("authors", (string)null);
 
                     b.HasData(
                         new
@@ -117,7 +117,7 @@ namespace LibraryApp.Migrations
                     b.HasIndex("ISBN")
                         .IsUnique();
 
-                    b.ToTable("Books");
+                    b.ToTable("books", (string)null);
 
                     b.HasData(
                         new
@@ -203,7 +203,7 @@ namespace LibraryApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Genres");
+                    b.ToTable("genres", (string)null);
 
                     b.HasData(
                         new

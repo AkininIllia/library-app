@@ -11,12 +11,17 @@ namespace LibraryApp.EF_CORE
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            const string connectionString = "Server=localhost;Port=3306;Database=library_app;User=root;Password=root;";
+            //const string connectionString = "Server=localhost;Port=3306;Database=library_app;User=root;Password=root;";
+            const string connectionString = "Server=***.rds.amazonaws.com;Port=3306;Database=new-library_app;User=***;Password=***;";
             optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Genre>().ToTable("genres");
+            modelBuilder.Entity<Author>().ToTable("authors");
+            modelBuilder.Entity<Book>().ToTable("books");
             modelBuilder.Entity<Author>()
                 .HasMany(a => a.Books)
                 .WithOne(b => b.Author)

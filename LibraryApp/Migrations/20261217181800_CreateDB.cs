@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LibraryApp.Migrations
 {
     /// <inheritdoc />
-    public partial class CreateBaseTables : Migration
+    public partial class CreateDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,25 +17,25 @@ namespace LibraryApp.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Authors",
+                name: "authors",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    FirstName = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                    FirstName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    LastName = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                    LastName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     BirthYear = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Authors", x => x.Id);
+                    table.PrimaryKey("PK_authors", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Genres",
+                name: "genres",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -45,53 +45,56 @@ namespace LibraryApp.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Genres", x => x.Id);
+                    table.PrimaryKey("PK_genres", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Books",
+                name: "books",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Title = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
+                    Title = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    PublicationYear = table.Column<int>(type: "int", nullable: false),
-                    IsAvailable = table.Column<bool>(type: "tinyint(1)", nullable: false),
-                    Price = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                    PublishYear = table.Column<int>(type: "int", nullable: false),
+                    Pages = table.Column<int>(type: "int", nullable: false),
+                    ISBN = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    IsAvailable = table.Column<bool>(type: "tinyint(1)", nullable: false, defaultValue: true),
                     AuthorId = table.Column<int>(type: "int", nullable: false),
                     GenreId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Books", x => x.Id);
+                    table.PrimaryKey("PK_books", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Books_Authors_AuthorId",
+                        name: "FK_books_authors_AuthorId",
                         column: x => x.AuthorId,
-                        principalTable: "Authors",
+                        principalTable: "authors",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Books_Genres_GenreId",
+                        name: "FK_books_genres_GenreId",
                         column: x => x.GenreId,
-                        principalTable: "Genres",
+                        principalTable: "genres",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.InsertData(
-                table: "Authors",
+                table: "authors",
                 columns: new[] { "Id", "BirthYear", "FirstName", "LastName" },
                 values: new object[,]
                 {
-                    { 1, 1870, "Леся", "Українка" },
-                    { 2, 1875, "Іван", "Франко" }
+                    { 1, 1871, "Леся", "Українка" },
+                    { 2, 1856, "Іван", "Франко" },
+                    { 3, 1814, "Тарас", "Шевченко" }
                 });
 
             migrationBuilder.InsertData(
-                table: "Genres",
+                table: "genres",
                 columns: new[] { "Id", "Name" },
                 values: new object[,]
                 {
@@ -100,28 +103,47 @@ namespace LibraryApp.Migrations
                     { 3, "Драма" }
                 });
 
+            migrationBuilder.InsertData(
+                table: "books",
+                columns: new[] { "Id", "AuthorId", "GenreId", "ISBN", "IsAvailable", "Pages", "PublishYear", "Title" },
+                values: new object[,]
+                {
+                    { 1, 1, 3, "978-966-03-0001-1", true, 144, 1911, "Лісова пісня" },
+                    { 2, 1, 3, "978-966-03-0002-8", true, 160, 1912, "Камінний господар" },
+                    { 3, 2, 2, "978-966-03-0003-5", true, 224, 1883, "Захар Беркут" },
+                    { 4, 2, 3, "978-966-03-0004-2", true, 112, 1893, "Украдене щастя" },
+                    { 5, 3, 1, "978-966-03-0005-9", true, 320, 1840, "Кобзар" },
+                    { 6, 3, 1, "978-966-03-0006-6", true, 192, 1841, "Гайдамаки" }
+                });
+
             migrationBuilder.CreateIndex(
-                name: "IX_Books_AuthorId",
-                table: "Books",
+                name: "IX_books_AuthorId",
+                table: "books",
                 column: "AuthorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Books_GenreId",
-                table: "Books",
+                name: "IX_books_GenreId",
+                table: "books",
                 column: "GenreId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_books_ISBN",
+                table: "books",
+                column: "ISBN",
+                unique: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Books");
+                name: "books");
 
             migrationBuilder.DropTable(
-                name: "Authors");
+                name: "authors");
 
             migrationBuilder.DropTable(
-                name: "Genres");
+                name: "genres");
         }
     }
 }

@@ -44,7 +44,7 @@ namespace LibraryApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Authors");
+                    b.ToTable("authors", (string)null);
 
                     b.HasData(
                         new
@@ -114,7 +114,7 @@ namespace LibraryApp.Migrations
                     b.HasIndex("ISBN")
                         .IsUnique();
 
-                    b.ToTable("Books");
+                    b.ToTable("books", (string)null);
 
                     b.HasData(
                         new
@@ -200,7 +200,7 @@ namespace LibraryApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Genres");
+                    b.ToTable("genres", (string)null);
 
                     b.HasData(
                         new
